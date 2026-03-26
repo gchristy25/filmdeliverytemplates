@@ -13,56 +13,92 @@
   <meta property="og:url" content="https://filmdeliverytemplates.com">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a1a; line-height: 1.7; background: #fff; }
-    a { color: #c0392b; text-decoration: none; } a:hover { text-decoration: underline; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #e0e0e0; line-height: 1.7; background: #0a0a0a; }
+    a { color: #e8740c; text-decoration: none; } a:hover { color: #ff8c2a; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
     /* Nav */
-    nav { background: #111; padding: 16px 0; position: sticky; top: 0; z-index: 50; }
+    nav { background: rgba(10,10,10,0.95); backdrop-filter: blur(12px); padding: 14px 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(232,116,12,0.15); }
     nav .container { display: flex; align-items: center; justify-content: space-between; }
-    nav .logo { color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-    nav .logo span { color: #e74c3c; }
-    nav .nav-links { display: flex; gap: 28px; }
-    nav .nav-links a { color: #ccc; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; } nav .nav-links a:hover { color: #fff; text-decoration: none; }
-    .cta-btn { display: inline-block; background: #e74c3c; color: #fff !important; padding: 10px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; letter-spacing: 0.3px; transition: background 0.2s; text-decoration: none !important; }
-    .cta-btn:hover { background: #c0392b; }
+    nav .logo { color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    nav .logo span { color: #e8740c; }
+    nav .nav-links { display: flex; align-items: center; gap: 32px; }
+    nav .nav-links a { color: #999; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s; } nav .nav-links a:hover { color: #fff; }
+    .nav-cta { display: inline-block; background: #e8740c; color: #fff !important; padding: 12px 28px; border-radius: 6px; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; text-decoration: none !important; box-shadow: 0 0 20px rgba(232,116,12,0.3); }
+    .nav-cta:hover { background: #ff8c2a; box-shadow: 0 0 30px rgba(232,116,12,0.5); transform: translateY(-1px); }
 
     /* Hero */
-    .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 80px 0 70px; text-align: center; }
-    .hero h1 { font-size: 42px; font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
-    .hero h1 span { color: #e74c3c; }
-    .hero p { font-size: 18px; color: #b0b8c8; max-width: 620px; margin: 0 auto 32px; }
-    .hero .cta-btn { padding: 14px 36px; font-size: 16px; }
+    .hero { background: linear-gradient(180deg, #1a1a2e 0%, #111 60%, #0a0a0a 100%); color: #fff; padding: 100px 0 90px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 0%, rgba(232,116,12,0.08) 0%, transparent 70%); pointer-events: none; }
+    .hero-eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #e8740c; margin-bottom: 24px; padding: 8px 20px; border: 1px solid rgba(232,116,12,0.3); border-radius: 30px; }
+    .hero h1 { font-size: 56px; font-weight: 900; line-height: 1.1; margin-bottom: 24px; letter-spacing: -1px; }
+    .hero h1 .highlight { color: #e8740c; display: block; }
+    .hero p { font-size: 19px; color: #888; max-width: 640px; margin: 0 auto 44px; line-height: 1.6; }
+    .hero-cta { display: inline-block; background: #e8740c; color: #fff !important; padding: 20px 52px; border-radius: 8px; font-size: 18px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; transition: all 0.3s; text-decoration: none !important; box-shadow: 0 4px 30px rgba(232,116,12,0.4); }
+    .hero-cta:hover { background: #ff8c2a; box-shadow: 0 6px 40px rgba(232,116,12,0.6); transform: translateY(-2px); }
+    .hero-sub { margin-top: 20px; font-size: 13px; color: #555; }
+    .hero-sub a { color: #777; text-decoration: underline; }
 
-    /* Articles Grid */
-    .section { padding: 70px 0; }
-    .section-title { font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 8px; }
-    .section-subtitle { font-size: 15px; color: #777; text-align: center; margin-bottom: 48px; }
-    .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
-    .article-card { border: 1px solid #e8e8e8; border-radius: 10px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; background: #fff; }
-    .article-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-2px); }
-    .article-card .card-tag { display: inline-block; background: #fef0f0; color: #e74c3c; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
-    .article-card .card-body { padding: 24px; }
+    /* Mid CTA Banner */
+    .cta-banner { background: linear-gradient(135deg, #1a1a2e 0%, #111 100%); color: #fff; padding: 80px 0; text-align: center; position: relative; overflow: hidden; border-top: 1px solid rgba(232,116,12,0.1); border-bottom: 1px solid rgba(232,116,12,0.1); }
+    .cta-banner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at center, rgba(232,116,12,0.04) 0%, transparent 60%); pointer-events: none; }
+    .cta-banner h2 { font-size: 40px; font-weight: 900; margin-bottom: 16px; letter-spacing: -0.5px; }
+    .cta-banner h2 .highlight { color: #e8740c; }
+    .cta-banner p { font-size: 17px; color: #777; max-width: 580px; margin: 0 auto 36px; line-height: 1.6; }
+    .cta-banner .hero-cta { font-size: 16px; padding: 18px 44px; }
+
+    /* Inline CTA Strip */
+    .cta-strip { background: #e8740c; padding: 28px 0; text-align: center; }
+    .cta-strip .container { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .cta-strip p { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 0.5px; text-transform: uppercase; }
+    .cta-strip-btn { display: inline-block; background: #fff; color: #0a0a0a !important; padding: 12px 32px; border-radius: 6px; font-size: 14px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; text-decoration: none !important; }
+    .cta-strip-btn:hover { background: #1a1a2e; color: #fff !important; }
+
+    /* Articles Section */
+    .section { padding: 80px 0; }
+    .section-title { font-size: 32px; font-weight: 900; text-align: center; margin-bottom: 8px; color: #fff; letter-spacing: -0.5px; }
+    .section-subtitle { font-size: 15px; color: #666; text-align: center; margin-bottom: 56px; }
+    .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }
+    .article-card { border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; transition: all 0.3s; background: #111; }
+    .article-card:hover { border-color: rgba(232,116,12,0.3); box-shadow: 0 8px 40px rgba(232,116,12,0.08); transform: translateY(-3px); }
+    .article-card .card-tag { display: inline-block; background: rgba(232,116,12,0.1); color: #e8740c; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+    .article-card .card-body { padding: 28px; }
     .article-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
-    .article-card h3 a { color: #1a1a1a; } .article-card h3 a:hover { color: #e74c3c; }
-    .article-card p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 14px; }
-    .article-card .read-more { font-size: 13px; font-weight: 600; color: #e74c3c; }
+    .article-card h3 a { color: #e0e0e0; transition: color 0.2s; } .article-card h3 a:hover { color: #e8740c; }
+    .article-card p { font-size: 14px; color: #777; line-height: 1.6; margin-bottom: 16px; }
+    .article-card .read-more { font-size: 13px; font-weight: 700; color: #e8740c; letter-spacing: 0.3px; }
 
-    /* CTA Banner */
-    .cta-banner { background: #111; color: #fff; padding: 60px 0; text-align: center; }
-    .cta-banner h2 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
-    .cta-banner p { font-size: 16px; color: #999; max-width: 540px; margin: 0 auto 28px; }
+    /* Final CTA */
+    .final-cta { background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%); padding: 100px 0; text-align: center; position: relative; }
+    .final-cta::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(232,116,12,0.06) 0%, transparent 70%); pointer-events: none; }
+    .final-cta h2 { font-size: 48px; font-weight: 900; color: #fff; margin-bottom: 16px; letter-spacing: -1px; }
+    .final-cta h2 .highlight { color: #e8740c; }
+    .final-cta p { font-size: 17px; color: #777; max-width: 560px; margin: 0 auto 44px; line-height: 1.6; }
+    .final-cta .hero-cta { font-size: 20px; padding: 22px 60px; }
 
     /* Footer */
-    footer { background: #0a0a0a; color: #666; padding: 40px 0; text-align: center; font-size: 13px; }
-    footer a { color: #999; }
-    footer .footer-links { margin-bottom: 12px; } footer .footer-links a { margin: 0 12px; }
+    footer { background: #050505; color: #555; padding: 40px 0; text-align: center; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.04); }
+    footer a { color: #777; } footer a:hover { color: #e8740c; }
+    footer .footer-links { margin-bottom: 14px; } footer .footer-links a { margin: 0 14px; }
+
+    /* Trust Bar */
+    .trust-bar { padding: 50px 0 30px; text-align: center; }
+    .trust-bar p { font-size: 13px; color: #444; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 12px; }
+    .trust-bar .platforms { font-size: 15px; color: #666; letter-spacing: 0.5px; }
+    .trust-bar .platforms span { color: #555; margin: 0 6px; }
 
     @media (max-width: 768px) {
-      .hero h1 { font-size: 28px; } .hero { padding: 50px 0 40px; }
-      .section-title { font-size: 22px; }
-      nav .nav-links { display: none; }
+      .hero h1 { font-size: 34px; }
+      .hero { padding: 70px 0 60px; }
+      .hero-cta { padding: 16px 36px; font-size: 15px; }
+      .section-title { font-size: 24px; }
+      .cta-banner h2 { font-size: 28px; }
+      .final-cta h2 { font-size: 32px; }
+      .final-cta .hero-cta { font-size: 16px; padding: 18px 40px; }
+      nav .nav-links a:not(.nav-cta) { display: none; }
+      nav .nav-links { gap: 0; }
       .articles-grid { grid-template-columns: 1fr; }
+      .cta-strip p { font-size: 15px; }
     }
   </style>
 </head>
@@ -73,20 +109,35 @@
     <a href="/" class="logo">Film<span>Delivery</span>Templates</a>
     <div class="nav-links">
       <a href="#guides">Guides</a>
-      <a href="#checklists">Checklists</a>
-      <a href="#distribution">Distribution</a>
-      <a href="https://www.octanemultimedia.com/submit-a-film/" class="cta-btn" target="_blank" rel="noopener">Submit Your Film</a>
+      <a href="#resources">Resources</a>
+      <a href="https://www.octanemultimedia.com/film-distribution/" class="nav-cta" target="_blank" rel="noopener">START HERE &rarr;</a>
     </div>
   </div>
 </nav>
 
 <section class="hero">
   <div class="container">
-    <h1>Get Your Film <span>Distribution-Ready</span></h1>
-    <p>Free templates, checklists, and expert guides to help independent filmmakers prepare professional deliverables and land distribution deals.</p>
-    <a href="https://www.octanemultimedia.com/submit-a-film/" class="cta-btn" target="_blank" rel="noopener">Submit Your Film for Distribution</a>
+    <div class="hero-eyebrow">For Independent Filmmakers</div>
+    <h1>Your Film Deserves<span class="highlight">A Real Distributor.</span></h1>
+    <p>You made the film. Now get it seen. We help independent filmmakers land distribution deals and get placed on major streaming platforms worldwide.</p>
+    <a href="https://www.octanemultimedia.com/film-distribution/" class="hero-cta" target="_blank" rel="noopener">NEED A DISTRIBUTOR? START HERE</a>
+    <p class="hero-sub">Powered by <a href="https://www.octanemultimedia.com" target="_blank" rel="noopener">Octane Multimedia</a></p>
   </div>
 </section>
+
+<div class="trust-bar">
+  <div class="container">
+    <p>Films Placed On</p>
+    <div class="platforms">Netflix <span>|</span> Hulu <span>|</span> Disney Channel <span>|</span> DirecTV <span>|</span> Redbox <span>|</span> 100+ Platforms</div>
+  </div>
+</div>
+
+<div class="cta-strip">
+  <div class="container">
+    <p>Have a finished film? Don't wait.</p>
+    <a href="https://www.octanemultimedia.com/film-distribution/" class="cta-strip-btn" target="_blank" rel="noopener">GET YOUR FILM DISTRIBUTED</a>
+  </div>
+</div>
 
 <section class="section" id="guides">
   <div class="container">
@@ -191,9 +242,17 @@
 
 <section class="cta-banner">
   <div class="container">
-    <h2>Ready to Distribute Your Film?</h2>
-    <p>Octane Multimedia places indie films on Netflix, Hulu, Disney Channel, DirecTV, Redbox, and 100+ platforms worldwide.</p>
-    <a href="https://www.octanemultimedia.com/submit-a-film/" class="cta-btn" target="_blank" rel="noopener">Submit Your Film Today</a>
+    <h2>Stop Waiting. <span class="highlight">Get Distributed.</span></h2>
+    <p>Octane Multimedia works with independent filmmakers to place their films on Netflix, Hulu, Disney Channel, DirecTV, Redbox, and 100+ platforms worldwide.</p>
+    <a href="https://www.octanemultimedia.com/film-distribution/" class="hero-cta" target="_blank" rel="noopener">GET YOUR FILM DISTRIBUTED</a>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <h2>Ready to Talk <span class="highlight">Distribution?</span></h2>
+    <p>Whether your film is finished or still in post, it's never too early to start the conversation. We'll help you figure out the next step.</p>
+    <a href="https://www.octanemultimedia.com/film-distribution/" class="hero-cta" target="_blank" rel="noopener">LET'S TALK &rarr;</a>
   </div>
 </section>
 
@@ -201,8 +260,9 @@
   <div class="container">
     <div class="footer-links">
       <a href="/">Home</a>
+      <a href="#guides">Guides</a>
+      <a href="https://www.octanemultimedia.com/film-distribution/" target="_blank" rel="noopener">Get Distributed</a>
       <a href="https://www.octanemultimedia.com" target="_blank" rel="noopener">Octane Multimedia</a>
-      <a href="https://www.octanemultimedia.com/submit-a-film/" target="_blank" rel="noopener">Submit a Film</a>
     </div>
     <p>&copy; 2026 FilmDeliveryTemplates.com | A resource by <a href="https://www.octanemultimedia.com" target="_blank" rel="noopener">Octane Multimedia</a></p>
   </div>
